@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abduhakimov — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --navy-950: #060d1f;
+        --navy-900: #0b1630;
+        --navy-800: #0f2047;
+        --navy-700: #163060;
+        --navy-600: #1e4080;
+        --accent: #4f9cf9;
+        --accent-glow: rgba(79, 156, 249, 0.25);
+        --accent-dim: rgba(79, 156, 249, 0.12);
+        --white: #f5f9ff;
+        --white-muted: rgba(245, 249, 255, 0.55);
+        --white-faint: rgba(245, 249, 255, 0.08);
+        --border: rgba(79, 156, 249, 0.18);
+        --nav-height: 72px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--navy-950);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── NOISE TEXTURE OVERLAY ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      /* ── HEADER ── */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: var(--nav-height);
+        transition:
+          background 0.4s ease,
+          backdrop-filter 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+
+      header.scrolled {
+        background: rgba(6, 13, 31, 0.82);
+        backdrop-filter: blur(20px) saturate(1.4);
+        -webkit-backdrop-filter: blur(20px) saturate(1.4);
+        box-shadow:
+          0 1px 0 var(--border),
+          0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+
+      /* top accent line */
+      header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--accent) 40%,
+          #a78bfa 70%,
+          transparent 100%
+        );
+        opacity: 0.8;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        height: 100%;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      /* ── LOGO ── */
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        color: var(--white);
+        position: relative;
+        flex-shrink: 0;
+        transition: color 0.2s;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .logo::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 2px;
+      }
+
+      .logo:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* ── NAV LINKS ── */
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 7px 14px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        color: var(--white-muted);
+        text-decoration: none;
+        border-radius: 8px;
+        position: relative;
+        transition:
+          color 0.2s,
+          background 0.2s;
+        white-space: nowrap;
+      }
+
+      .nav-links a::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        background: var(--white-faint);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--white);
+      }
+
+      .nav-links a:hover::before {
+        opacity: 1;
+      }
+
+      .nav-links a.active {
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
+
+      /* ── CTA GROUP ── */
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn-resume {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 18px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--accent);
+        background: var(--accent-dim);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s,
+          transform 0.15s;
+        white-space: nowrap;
+      }
+
+      .btn-resume:hover {
+        background: rgba(79, 156, 249, 0.2);
+        border-color: var(--accent);
+        box-shadow: 0 0 16px var(--accent-glow);
+        transform: translateY(-1px);
+      }
+
+      .btn-resume svg {
+        flex-shrink: 0;
+      }
+
+      .btn-contact {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 20px;
+        font-family: "Syne", sans-serif;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--navy-950);
+        background: var(--accent);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s,
+          transform 0.15s;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+
+      .btn-contact:hover {
+        background: #74b4fb;
+        box-shadow: 0 4px 24px var(--accent-glow);
+        transform: translateY(-1px);
+      }
+
+      /* ── HAMBURGER ── */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        background: var(--white-faint);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        padding: 10px;
+        transition: background 0.2s;
+        flex-shrink: 0;
+      }
+
+      .hamburger:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .hamburger span {
+        display: block;
+        height: 1.5px;
+        background: var(--white);
+        border-radius: 2px;
+        transition:
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          opacity 0.3s;
+        transform-origin: center;
+      }
+
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      /* ── MOBILE DRAWER ── */
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: rgba(6, 13, 31, 0.97);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 24px 28px;
+        transform: translateY(-8px);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          opacity 0.3s;
+        z-index: 99;
+      }
+
+      .mobile-menu.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-menu ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 20px;
+      }
+
+      .mobile-menu ul a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--white-muted);
+        text-decoration: none;
+        border-radius: 10px;
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+
+      .mobile-menu ul a:hover {
+        color: var(--white);
+        background: var(--white-faint);
+      }
+
+      .mobile-menu ul a.active {
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
+
+      .mobile-cta {
+        display: flex;
+        gap: 12px;
+      }
+
+      .mobile-cta .btn-resume,
+      .mobile-cta .btn-contact {
+        flex: 1;
+        justify-content: center;
+      }
+
+      /* ── PLACEHOLDER HERO (so header isn't floating over nothing) ── */
+      main {
+        padding-top: var(--nav-height);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-placeholder {
+        text-align: center;
+        padding: 40px 24px;
+      }
+
+      .hero-placeholder p {
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.875rem;
+        color: var(--white-muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px dashed var(--border);
+        padding: 16px 32px;
+        border-radius: 12px;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .mobile-menu {
+          display: block;
+        }
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          padding: 0 16px;
+        }
+        .logo {
+          font-size: 1.3rem;
+        }
+        .mobile-cta {
+          flex-direction: column;
+        }
+      }
+
+      /* ── ENTRANCE ANIMATION ── */
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      header {
+        animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+
+      .nav-links li {
+        animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+      .nav-links li:nth-child(1) {
+        animation-delay: 0.06s;
+      }
+      .nav-links li:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .nav-links li:nth-child(3) {
+        animation-delay: 0.14s;
+      }
+      .nav-links li:nth-child(4) {
+        animation-delay: 0.18s;
+      }
+      .nav-links li:nth-child(5) {
+        animation-delay: 0.22s;
+      }
+      .nav-links li:nth-child(6) {
+        animation-delay: 0.26s;
+      }
+
+      .nav-cta {
+        animation: slideDown 0.5s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+    </style>
+  </head>
+  <body>
+    <header id="site-header">
+      <nav>
+        <!-- Logo -->
+        <a class="logo" href="./index.html">UG<span>S</span></a>
+
+        <!-- Desktop Nav -->
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <div class="nav-cta">
+          <a class="btn-resume" href="./resume.pdf" download>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Resume
+          </a>
+          <a class="btn-contact" href="#contact">
+            Let's Talk
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Hamburger -->
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-cta">
+        <a class="btn-resume" href="./resume.pdf" download>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Resume
+        </a>
+        <a class="btn-contact" href="#contact">Let's Talk →</a>
+      </div>
+    </div>
+
+    <main>
+      <div class="hero-placeholder">
+        <p>✦ Hero section goes here ✦</p>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script>
+      // ── Scroll: frosted glass effect
+      const header = document.getElementById("site-header");
+      window.addEventListener(
+        "scroll",
+        () => {
+          header.classList.toggle("scrolled", window.scrollY > 20);
+        },
+        { passive: true },
+      );
+
+      // ── Hamburger toggle
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      hamburger.addEventListener("click", () => {
+        const isOpen = hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open", isOpen);
+        hamburger.setAttribute("aria-expanded", isOpen);
+        mobileMenu.setAttribute("aria-hidden", !isOpen);
+        document.body.style.overflow = isOpen ? "hidden" : "";
+      });
+
+      // ── Close mobile menu on link click
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", "false");
+          mobileMenu.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        });
+      });
+
+      // ── Active link on scroll
+      const sections = [
+        "home",
+        "about",
+        "certificates",
+        "skills",
+        "projects",
+        "contact",
+      ];
+      const allLinks = document.querySelectorAll(
+        ".nav-links a, .mobile-menu a",
+      );
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              allLinks.forEach((link) => {
+                link.classList.toggle(
+                  "active",
+                  link.getAttribute("href") === `#${id}`,
+                );
+              });
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -55% 0px" },
+      );
+
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    </script>
+  </body>
+</html>
