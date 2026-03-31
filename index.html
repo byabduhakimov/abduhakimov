@@ -45,6 +45,7 @@
         font-family: "DM Sans", sans-serif;
         min-height: 100vh;
         overflow-x: hidden;
+        letter-spacing: -0.01em;
       }
 
       /* ── NOISE TEXTURE OVERLAY ── */
@@ -473,13 +474,231 @@
       .nav-cta {
         animation: slideDown 0.5s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
       }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: calc(100vh - var(--nav-height));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 24px;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-content {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      /* Intro */
+      .hero-intro {
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--white-muted);
+        margin-bottom: 12px;
+      }
+
+      /* Name */
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(42px, 6vw, 72px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+
+      .hero-title span {
+        color: var(--accent);
+        text-shadow: 0 0 24px var(--accent-glow);
+      }
+
+      /* Role */
+      .hero-role {
+        font-size: clamp(18px, 2.5vw, 26px);
+        font-weight: 500;
+        color: var(--white-muted);
+        margin-bottom: 18px;
+      }
+
+      /* Tagline */
+      .hero-tagline {
+        font-size: 1rem;
+        color: var(--white);
+        margin-bottom: 28px;
+      }
+
+      /* Buttons */
+      .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        padding: 10px 22px;
+        background: var(--accent);
+        color: var(--navy-950);
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+
+      .btn-primary:hover {
+        background: #74b4fb;
+        box-shadow: 0 6px 30px var(--accent-glow);
+      }
+
+      .btn-secondary {
+        padding: 10px 22px;
+        border: 1px solid var(--border);
+        color: var(--white);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 18px var(--accent-glow);
+      }
+
+      /* Status */
+      .hero-status {
+        font-size: 0.85rem;
+        color: var(--white-muted);
+        margin-top: 10px;
+      }
+
+      /* subtle glow background */
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          var(--accent-glow),
+          transparent 70%
+        );
+        filter: blur(80px);
+        z-index: -1;
+      }
+
+      /* Responsive */
+      @media (max-width: 500px) {
+        .hero {
+          padding: 60px 16px;
+        }
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 80px 24px 40px;
+        position: relative;
+      }
+
+      .footer-container {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      /* Top */
+      .footer-top h2 {
+        font-size: clamp(22px, 3vw, 32px);
+        margin-bottom: 10px;
+      }
+
+      .footer-top p {
+        color: var(--white-muted);
+        margin-bottom: 20px;
+      }
+
+      .footer-email {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 1px solid transparent;
+        transition: 0.25s;
+      }
+
+      .footer-email:hover {
+        border-color: var(--accent);
+        text-shadow: 0 0 12px var(--accent-glow);
+      }
+
+      /* Middle links */
+      .footer-middle {
+        margin: 40px 0;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-middle a {
+        color: var(--white-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: 0.25s;
+      }
+
+      .footer-middle a:hover {
+        color: var(--accent);
+        text-shadow: 0 0 10px var(--accent-glow);
+      }
+
+      /* Bottom */
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        font-size: 0.8rem;
+        color: var(--white-muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* Glow background */
+      .footer::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          var(--accent-glow),
+          transparent 70%
+        );
+        filter: blur(100px);
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: -1;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
     </style>
   </head>
   <body>
     <header id="site-header">
       <nav>
         <!-- Logo -->
-        <a class="logo" href="./index.html">UG<span>S</span></a>
+        <a class="logo" href="./index.html">UG<span>S</span>.A</a>
 
         <!-- Desktop Nav -->
         <ul class="nav-links">
@@ -575,12 +794,56 @@
     </div>
 
     <main>
-      <div class="hero-placeholder">
-        <p>✦ Hero section goes here ✦</p>
-      </div>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <p class="hero-intro">Hi, I'm</p>
+
+          <h1 class="hero-title">Azizbek <span>Abduhakimov</span></h1>
+
+          <h2 class="hero-role">Aspiring Front-End Developer</h2>
+
+          <p class="hero-tagline">
+            Learning, building, and sharing my progress
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-secondary">Contact Me</a>
+          </div>
+
+          <p class="hero-status">
+            Currently learning JavaScript & building real-world projects
+          </p>
+        </div>
+      </section>
     </main>
 
-    <footer></footer>
+    <footer class="footer" id="contact">
+      <div class="footer-container">
+        <!-- Top -->
+        <div class="footer-top">
+          <h2>Let’s build something together</h2>
+          <p>Open to learning, collaboration, and new opportunities</p>
+
+          <a href="mailto:byabduhakimov@gmail.com" class="footer-email">
+            → Get in touch
+          </a>
+        </div>
+
+        <!-- Middle -->
+        <div class="footer-middle">
+          <a href="#">GitHub</a>
+          <a href="#">Telegram</a>
+          <a href="#">LinkedIn</a>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+          <p>© 2026 Azizbek Abduhakimov</p>
+          <p>Built with code, curiosity, and consistency</p>
+        </div>
+      </div>
+    </footer>
 
     <script>
       // ── Scroll: frosted glass effect
